@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "01d25289-2fbb-4437-a781-a7c6429ca0dd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\filesure\\project architecture\\candidate.json",
+  "output": "D:\\filesure\\project architecture\\filesure-architecture.html",
+  "specification": {
+    "sha256": "ea569d71354074360e88278c14a5b3cab84c46d8fcf5cc5cfaa80e7b63297775",
+    "bytes": 9486
+  },
+  "artifact": {
+    "sha256": "acf2afd302e83c826c5c66e200ef4bba378f0fac3de24607768c2f44a74c7145",
+    "bytes": 843362
+  }
+}

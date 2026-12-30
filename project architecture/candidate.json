@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FileSure Company Registry Search",
+    "subtitle": "Zero-backend React + TypeScript search engine over 600 Indian companies with live GitHub Pages deployment",
+    "locale": "en",
+    "output": "project architecture/filesure-architecture.html",
+    "quality_profile": "showcase",
+    "visual_preset": "signal-flow",
+    "repository": {
+      "url": "https://github.com/Ayushi-0504/filesure_assignment_ayushi.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "e7b41edb78c9737b7c79262d9a79fb3842e87a58"
+    },
+    "views": [
+      {
+        "id": "search-pipeline",
+        "label": "Search Pipeline",
+        "focus": ["user", "controls", "state", "engine", "norm", "results"],
+        "note": "End-to-end query path from user input to ranked, highlighted company cards in under 5 ms."
+      },
+      {
+        "id": "twin-disambiguation",
+        "label": "Twin Disambiguation",
+        "focus": ["engine", "results", "drawer", "clipboard"],
+        "note": "Surfaces CIN, state, date, capital, and former name to distinguish identical-name companies."
+      },
+      {
+        "id": "data-and-url",
+        "label": "Data & URL Sync",
+        "focus": ["csv", "engine", "state", "url"],
+        "note": "Bundled CSV eliminates runtime fetch risk; URL query params keep every search shareable."
+      },
+      {
+        "id": "quality-and-deploy",
+        "label": "Tests & CI Deploy",
+        "focus": ["norm", "engine", "vitest", "gh_pages"],
+        "note": "Pure search core is verified by 25 Vitest regression tests before GitHub Pages deploys dist/."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "CA · Lawyer · Owner",
+      "pos": [36, 200],
+      "size": [118, 64]
+    },
+    {
+      "id": "url",
+      "type": "external",
+      "label": "Browser URL",
+      "sublabel": "?q=&state=&status=&sort=",
+      "pos": [500, 38],
+      "size": [152, 58]
+    },
+    {
+      "id": "csv",
+      "type": "database",
+      "label": "companies.csv",
+      "sublabel": "600 rows · loadCompanies",
+      "tag": "Vite ?raw",
+      "pos": [740, 38],
+      "size": [158, 58],
+      "sources": [
+        { "path": "src/data/loadCompanies.ts", "line": 1, "end_line": 108, "label": "CSV parser & index" }
+      ]
+    },
+    {
+      "id": "clipboard",
+      "type": "external",
+      "label": "Clipboard API",
+      "sublabel": "Copy 21-char CIN",
+      "pos": [980, 38],
+      "size": [156, 58]
+    },
+    {
+      "id": "controls",
+      "type": "frontend",
+      "label": "Search & Filters",
+      "sublabel": "SearchBar · FilterBar",
+      "pos": [270, 200],
+      "size": [152, 64],
+      "sources": [
+        { "path": "src/components/SearchBar.tsx", "line": 1, "end_line": 98, "label": "Search input" },
+        { "path": "src/components/FilterBar.tsx", "line": 1, "end_line": 200, "label": "Facet filters" }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "frontend",
+      "label": "useSearchState",
+      "sublabel": "State · URL · page (20)",
+      "pos": [500, 200],
+      "size": [152, 64],
+      "sources": [
+        { "path": "src/hooks/useSearchState.ts", "line": 1, "end_line": 102, "label": "URL-synced hook" }
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "searchEngine.ts",
+      "sublabel": "Score · facets · twins",
+      "pos": [740, 200],
+      "size": [158, 64],
+      "sources": [
+        { "path": "src/lib/searchEngine.ts", "line": 1, "end_line": 687, "label": "Multi-tier search" }
+      ]
+    },
+    {
+      "id": "results",
+      "type": "frontend",
+      "label": "Results & Cards",
+      "sublabel": "CompanyCard · EmptyState",
+      "pos": [980, 200],
+      "size": [156, 64],
+      "sources": [
+        { "path": "src/components/CompanyCard.tsx", "line": 1, "end_line": 252, "label": "Twin-ready card" },
+        { "path": "src/components/EmptyState.tsx", "line": 1, "end_line": 122, "label": "Recovery states" },
+        { "path": "src/lib/format.ts", "line": 1, "end_line": 80, "label": "INR & highlight" }
+      ]
+    },
+    {
+      "id": "samples",
+      "type": "frontend",
+      "label": "SampleChips",
+      "sublabel": "Twins · old name · typo",
+      "pos": [270, 356],
+      "size": [152, 62],
+      "sources": [
+        { "path": "src/components/SampleChips.tsx", "line": 1, "end_line": 46, "label": "Preset queries" }
+      ]
+    },
+    {
+      "id": "norm",
+      "type": "backend",
+      "label": "normalize & distance",
+      "sublabel": "CIN · Pvt/Ltd · D-Lev",
+      "pos": [740, 356],
+      "size": [158, 62],
+      "sources": [
+        { "path": "src/lib/normalize.ts", "line": 1, "end_line": 186, "label": "Normalizer & CIN" },
+        { "path": "src/lib/distance.ts", "line": 1, "end_line": 77, "label": "Edit distance" }
+      ]
+    },
+    {
+      "id": "drawer",
+      "type": "frontend",
+      "label": "Detail Drawer",
+      "sublabel": "CIN decode · twins",
+      "pos": [980, 356],
+      "size": [156, 62],
+      "sources": [
+        { "path": "src/components/CompanyDetailDrawer.tsx", "line": 1, "end_line": 288, "label": "CIN & twins view" }
+      ]
+    },
+    {
+      "id": "vitest",
+      "type": "security",
+      "label": "Vitest Suite",
+      "sublabel": "25 regression tests",
+      "pos": [740, 508],
+      "size": [158, 60],
+      "sources": [
+        { "path": "src/lib/searchEngine.test.ts", "line": 1, "end_line": 200, "label": "Automated tests" }
+      ]
+    },
+    {
+      "id": "gh_pages",
+      "type": "cloud",
+      "label": "GitHub Pages",
+      "sublabel": "deploy.yml · dist/",
+      "tag": "Live CI/CD",
+      "pos": [980, 508],
+      "size": [156, 60],
+      "sources": [
+        { "path": ".github/workflows/deploy.yml", "line": 1, "end_line": 56, "label": "Pages workflow" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "FileSure Client SPA (React 19 · TypeScript · Tailwind CSS · Zero Backend)",
+      "wraps": ["controls", "state", "engine", "results", "samples", "norm", "drawer"],
+      "pad": 30
+    },
+    {
+      "kind": "security-group",
+      "label": "Pure Deterministic Core (Zero DOM)",
+      "wraps": ["engine", "norm"],
+      "pad": 12
+    },
+    {
+      "kind": "region",
+      "label": "CI Verification & Hosting (GitHub Actions)",
+      "wraps": ["vitest", "gh_pages"],
+      "pad": 22
+    }
+  ],
+  "connections": [
+    { "id": "user-controls", "from": "user", "to": "controls", "label": "query / filter", "variant": "emphasis" },
+    { "id": "samples-controls", "from": "samples", "to": "controls", "label": "preset" },
+    { "id": "controls-state", "from": "controls", "to": "state", "label": "update" },
+    { "id": "state-url", "from": "state", "to": "url", "label": "sync", "variant": "dashed" },
+    { "id": "state-engine", "from": "state", "to": "engine", "label": "q, filters", "variant": "emphasis" },
+    { "id": "csv-engine", "from": "csv", "to": "engine", "label": "600 indexed", "variant": "emphasis" },
+    { "id": "engine-norm", "from": "engine", "to": "norm", "label": "D-Lev / CIN" },
+    { "id": "engine-results", "from": "engine", "to": "results", "label": "ranked", "variant": "emphasis" },
+    { "id": "results-copy", "from": "results", "to": "clipboard", "label": "copy CIN", "variant": "dashed" },
+    { "id": "results-drawer", "from": "results", "to": "drawer", "label": "inspect" },
+    { "id": "vitest-norm", "from": "vitest", "to": "norm", "label": "verifies", "variant": "security" },
+    { "id": "vitest-pages", "from": "vitest", "to": "gh_pages", "label": "build", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scoring & Fuzzy Pipeline",
+      "items": [
+        "160-char length guard, whitespace cleanup & CIN-vs-name classifier",
+        "Tier order: Exact CIN (1000) > Partial CIN > Current > Former > Prefix > Fuzzy > Partial",
+        "Length-scaled Damerau-Levenshtein blocks manthn → Aarohan false positives",
+        "Suppresses 1-word partial noise whenever full all-token matches exist"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Twin Disambiguation & Data",
+      "items": [
+        "308 / 600 companies share an exact name; 8 pairs match name, state & status",
+        "30 / 90 former names collide with another company's current name verbatim",
+        "format.ts renders Indian ₹ Cr/L capital, dates & XSS-safe highlight spans",
+        "Pre-filter facet counts separate filter-blocked queries from true zero matches"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Architecture & Tradeoffs",
+      "items": [
+        "Custom TS engine (~250 core lines) chosen over Fuse.js for exact provenance",
+        "Static bundled CSV (src/data/companies.csv) avoids backend cold starts & CORS",
+        "Pure Node-testable core isolates business logic from React components",
+        "Relative Vite base ('./') deploys identically to GitHub Pages, Vercel & Netlify"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Live Deployment & Quality",
+      "items": [
+        "25 Vitest regression tests run on every push inside deploy.yml",
+        "Strict TypeScript check (tsc --noEmit) + Vite bundle (~100 kB gzipped)",
+        "URL query sync (?q=&state=&status=&sort=) preserves shareable views",
+        "Live: ayushi-0504.github.io/filesure_assignment_ayushi/"
+      ]
+    }
+  ]
+}
